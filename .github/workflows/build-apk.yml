@@ -65,9 +65,7 @@ jobs:
             if [ -f ".env.example" ]; then
               cp ".env.example" "$PROJECT_DIR/.env.example"
             else
-              cat << 'EOF' > "$PROJECT_DIR/.env.example"
-          Add required keys here
-                 EOF
+              printf 'Add required keys here\n' > "$PROJECT_DIR/.env.example"
             fi
           fi
 
