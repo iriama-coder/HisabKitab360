@@ -1,0 +1,6 @@
+{
+  "name": "HisabBook",
+  "description": "Super-fast cashbook, udhar khata, personal finance tracker, and gamified reminder app with mascot Munim.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
