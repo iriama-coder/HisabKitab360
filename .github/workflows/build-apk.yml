@@ -68,7 +68,23 @@ jobs:
             -keyalg RSA -keysize 2048 \
             -validity 10000 \
             -dname "CN=Android Debug,O=Android,C=US"
+            
+      - name: Prepare env files
+        shell: bash
+        run: |
+          if [ ! -f "$PROJECT_DIR/.env.example" ]; then
+            if [ -f ".env.example" ]; then
+              cp ".env.example" "$PROJECT_DIR/.env.example"
+            else
+              cat << 'EOF' > "$PROJECT_DIR/.env.example"
+              # Add required keys here
+              EOF
+            fi
+          fi
 
+          if [ ! -f "$PROJECT_DIR/.env" ]; then
+            cp "$PROJECT_DIR/.env.example" "$PROJECT_DIR/.env"
+          fi
       - name: Build APK
         run: |
           gradle --no-daemon -p "$PROJECT_DIR" :app:assembleDebug
