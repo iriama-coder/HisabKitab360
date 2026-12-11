@@ -58,17 +58,6 @@ jobs:
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
           echo "Found project: $PROJECT_DIR"
 
-      - name: Create debug signing key
-        run: |
-          keytool -genkeypair -v \
-            -keystore "$PROJECT_DIR/debug.keystore" \
-            -storepass android \
-            -alias androiddebugkey \
-            -keypass android \
-            -keyalg RSA -keysize 2048 \
-            -validity 10000 \
-            -dname "CN=Android Debug,O=Android,C=US"
-            
       - name: Prepare env files
         shell: bash
         run: |
@@ -85,9 +74,25 @@ jobs:
           if [ ! -f "$PROJECT_DIR/.env" ]; then
             cp "$PROJECT_DIR/.env.example" "$PROJECT_DIR/.env"
           fi
+
+      - name: Create debug signing key
+        run: |
+          keytool -genkeypair -v \
+            -keystore "$PROJECT_DIR/debug.keystore" \
+            -storepass android \
+            -alias androiddebugkey \
+            -keypass android \
+            -keyalg RSA -keysize 2048 \
+            -validity 10000 \
+            -dname "CN=Android Debug,O=Android,C=US"
+
       - name: Build APK
         run: |
-          gradle --no-daemon -p "$PROJECT_DIR" :app:assembleDebug
+          if [ -x "$PROJECT_DIR/gradlew" ]; then
+            "$PROJECT_DIR/gradlew" --no-daemon -p "$PROJECT_DIR" :app:assembleDebug
+          else
+            gradle --no-daemon -p "$PROJECT_DIR" :app:assembleDebug
+          fi
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
