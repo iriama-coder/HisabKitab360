@@ -66,8 +66,8 @@ jobs:
               cp ".env.example" "$PROJECT_DIR/.env.example"
             else
               cat << 'EOF' > "$PROJECT_DIR/.env.example"
-              # Add required keys here
-              EOF
+          Add required keys here
+                 EOF
             fi
           fi
 
